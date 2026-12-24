@@ -1,0 +1,266 @@
+@font-face {
+    font-family: "Nexon";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv1 Gothic OTF.woff")
+        format("woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: "Nexon", sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 40%,
+        rgba(0, 0, 0, 0.8) 70%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+.header-container {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 35px;
+}
+
+.menu ul {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 25px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.hamburger div {
+    height: 4px;
+    background-color: white;
+}
+
+.hamburger div:nth-child(1) {
+    width: 20px;
+}
+
+.hamburger div:nth-child(2) {
+    width: 35px;
+}
+
+.hamburger div:nth-child(3) {
+    width: 28px;
+}
+
+.menu {
+    margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+.menu a.active {
+    color: #0bec12;
+}
+
+footer {
+    background-color: #333333;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 80px;
+    padding-left: 45px;
+}
+
+.sns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    transform: translateY(6px);
+}
+
+.email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-right {
+    flex: 1;
+    transform: translate(-10px, -1px);
+}
+
+.footer-right ul {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    justify-content:center;
+}
+
+.footer-right li {
+    padding: 0 20px;
+}
+
+.footer-right li:not(:last-child) {
+    border-right: 1px solid #606060;
+}
+
+.copyright {
+    background-color: #292929;
+    text-align: center;
+    padding: 13px 0;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+.sns li {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sns li img {
+    width: 70%;
+    height: 70%;
+}
+
+.email img {
+    width: 30px;
+    height: 30px;
+    padding: 4.5px;
+    background-color: black;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.email {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.rule {
+    transform: translateY(6px);
+}
+
+.rule span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rule,
+.email {
+    font-size: 14px;
+}
+
+@media (max-width: 1080px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .footer-left {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 750px) {
+    .footer-right {
+        display: none;
+    }
+}
+
+/* 밑에는 메인에 있는거 */
+
+.generation {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 30px;
+}
+
+.generation span:nth-child(1) {
+    font-size: 22px;
+    transform: translateX(1px);
+}
+
+.generation span:nth-child(2) {
+    position: absolute;
+    right: 43px;
+    font-size: 16px;
+}
+
+main {
+    padding-top: 87px;
+}
+
+/* 띄우기 */
+
+.menu li,
+.rule span,
+.sns li,
+.email,
+.footer-right li {
+    position: relative;
+    top: 0;
+    transition: top 0.15s;
+    cursor: pointer;
+}
+
+.menu li:hover,
+.rule span:hover,
+.sns li:hover,
+.email:hover,
+.footer-right li:hover {
+    top: -2px;
+}
