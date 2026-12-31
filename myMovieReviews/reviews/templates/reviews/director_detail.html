@@ -1,0 +1,25 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+
+<h2 class="director-title">
+    {{ director.name }} <span>감독의 영화</span>
+</h2>
+
+<div class="movie-grid">
+    {% for review in reviews %}
+        <div class="movie-card">
+            <h3 class="movie-title">
+                <a href="{% url 'reviews:review_detail' review.id %}">
+                    {{ review.title }}
+                </a>
+            </h3>
+
+            <p class="movie-info">개봉년도: {{ review.release_year }}년</p>
+            <p class="movie-info">장르: {{ review.genre }}</p>
+            <p class="movie-rating">★ {{ review.rating }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
