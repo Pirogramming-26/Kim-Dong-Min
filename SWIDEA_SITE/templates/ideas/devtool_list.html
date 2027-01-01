@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>개발툴 관리</h1>
+
+    <a class="button" href="{% url 'ideas:devtool_create' %}">
+        + 개발툴 등록
+    </a>
+</div>
+
+<div class="devtool-table-wrap">
+    <table class="devtool-table">
+        <thead>
+            <tr>
+                <th>이름</th>
+                <th>종류</th>
+                <th>설명</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for devtool in devtools %}
+                <tr>
+                    <td>
+                        <a class="devtool-name"
+                           href="{% url 'ideas:devtool_detail' devtool.pk %}">
+                            {{ devtool.name }}
+                        </a>
+                    </td>
+
+                    <td>
+                        <span class="devtool-tag">{{ devtool.kind }}</span>
+                    </td>
+
+                    <td>{{ devtool.content|truncatechars:80 }}</td>
+
+                    <td>
+                        <a class="devtool-link"
+                           href="{% url 'ideas:devtool_detail' devtool.pk %}">
+                            상세 보기 →
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="devtool-empty">
+                        등록된 개발툴이 없습니다.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

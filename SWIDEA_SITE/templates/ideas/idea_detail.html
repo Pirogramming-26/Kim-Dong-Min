@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="detail-card">
+
+    <div class="idea-detail-layout">
+        <div class="idea-thumbnail detail-thumbnail">
+            {% if idea.image %}
+                <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+            {% endif %}
+
+            {% include 'ideas/star_button.html' %}
+        </div>
+
+        <div class="detail-content">
+            <h1>{{ idea.title }}</h1>
+
+            {% if idea.devtool %}
+                <a class="devtool-tag"
+                   href="{% url 'ideas:devtool_detail' idea.devtool.pk %}">
+                    {{ idea.devtool.name }}
+                </a>
+            {% else %}
+                <span class="devtool-tag">미지정</span>
+            {% endif %}
+
+            <h3>아이디어 설명</h3>
+            <p class="detail-description">{{ idea.content }}</p>
+
+            <div class="detail-row">
+                <span>관심도</span>
+                <strong>{{ idea.interest }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a class="button button-secondary"
+           href="{% url 'ideas:idea_list' %}">목록</a>
+
+        <a class="button"
+           href="{% url 'ideas:idea_update' idea.pk %}">수정</a>
+
+        {% if user.is_authenticated %}
+            <form action="{% url 'ideas:idea_delete' idea.pk %}" method="post">
+                {% csrf_token %}
+                <button class="button button-danger" type="submit">삭제</button>
+            </form>
+        {% else %}
+            <a class="button button-danger"
+               href="{% url 'accounts:login' %}?next={{ request.path }}">삭제</a>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

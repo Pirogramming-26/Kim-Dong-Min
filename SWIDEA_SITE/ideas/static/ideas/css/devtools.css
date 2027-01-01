@@ -1,0 +1,108 @@
+.devtool-table-wrap {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+.devtool-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.devtool-table th {
+    padding: 16px 20px;
+    background-color: #f1f5f9;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.devtool-table td {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.devtool-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.devtool-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.devtool-name:hover {
+    color: var(--primary);
+}
+
+.devtool-link {
+    color: var(--primary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.devtool-table td:last-child {
+    text-align: right;
+}
+
+.devtool-empty {
+    padding: 40px !important;
+    text-align: center !important;
+    color: var(--muted);
+}
+
+.devtool-detail h1 {
+    margin: 0 0 16px;
+    font-size: 30px;
+}
+
+.devtool-description {
+    color: var(--muted);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.related-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.related-section h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.related-ideas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.related-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    transition: background-color 0.2s;
+}
+
+.related-item:hover {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+    color: var(--primary);
+}
+
+.related-empty {
+    color: var(--muted);
+    font-size: 14px;
+}
