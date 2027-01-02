@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>아이디어 관리</h1>
+    <a class="button" href="{% url 'ideas:idea_create' %}">
+        + 아이디어 등록
+    </a>
+</div>
+
+<div class="sort-bar">
+    <form method="get">
+        <select name="sort" onchange="this.form.submit()">
+            <option value="stars" {% if sort == 'stars' %}selected{% endif %}>
+                찜하기순
+            </option>
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>
+                이름순
+            </option>
+            <option value="registered" {% if sort == 'registered' %}selected{% endif %}>
+                등록순
+            </option>
+            <option value="latest" {% if sort == 'latest' %}selected{% endif %}>
+                최신순
+            </option>
+        </select>
+    </form>
+</div>
+
+<div class="idea-list">
+    {% for idea in ideas %}
+        <article class="idea-card">
+
+            <div class="idea-thumbnail">
+                {% if idea.image %}
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                {% endif %}
+
+                {% include 'ideas/star_button.html' %}
+            </div>
+
+            <div class="idea-body">
+
+                <a class="idea-title" href="{% url 'ideas:idea_detail' idea.pk %}">
+                    {{ idea.title }}
+                </a>
+
+                <p class="idea-description">
+                    {{ idea.content|truncatechars:100 }}
+                </p>
+
+                <div>
+                    <span class="devtool-tag">
+                        {{ idea.devtool|default:"미지정" }}
+                    </span>
+                </div>
+
+                <div class="idea-footer">
+
+                    <div class="interest-control">
+                        <span>관심도</span>
+
+                        {% if user.is_authenticated %}
+                            <form class="interest-form"
+                                  action="{% url 'ideas:update_interest' idea.pk %}"
+                                  data-login-url="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}"
+                                  method="post">
+
+                                {% csrf_token %}
+
+                                <button type="submit" value="minus">-</button>
+                                <span class="interest-value">{{ idea.interest }}</span>
+                                <button type="submit" value="plus">+</button>
+                            </form>
+                        {% else %}
+                            <a class="interest-button"
+                               href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">-</a>
+
+                            <span>{{ idea.interest }}</span>
+
+                            <a class="interest-button"
+                               href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">+</a>
+                        {% endif %}
+                    </div>
+
+                    <a class="button detail-link"
+                       href="{% url 'ideas:idea_detail' idea.pk %}">
+                        상세 보기 →
+                    </a>
+
+                </div>
+            </div>
+        </article>
+
+    {% empty %}
+        <div class="empty-state">
+            등록된 아이디어가 없습니다.
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

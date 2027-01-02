@@ -1,0 +1,20 @@
+<div class="star-widget">
+    {% if user.is_authenticated %}
+        <form class="star-form"
+              action="{% url 'ideas:toggle_star' idea.pk %}"
+              data-login-url="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}"
+              method="post">
+
+            {% csrf_token %}
+
+            <button type="submit" class="star-button">
+                {% if idea.pk in starred_ids %}★{% else %}☆{% endif %}
+            </button>
+        </form>
+    {% else %}
+        <a class="star-button"
+           href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">☆</a>
+    {% endif %}
+
+    <span class="star-count">{{ idea.star_count }}</span>
+</div>
